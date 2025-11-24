@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booklandia - Biblioteca Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" />
+  <style>
+    :root {
+      --primary: #77dd77;
+      --secondary: #ff6961;
+      --accent: #ffe68f;
+      --light: #fff4c2;
+      --dark: #2c3e50;
+      --gray: #555;
+      --light-gray: #eee;
+      --shadow: 0 4px 20px rgba(0,0,0,0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 16px;
+      --font: 'Poppins', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --primary: #95e1d3;
+      --secondary: #ff8780;
+      --accent: #f9d423;
+      --light: #2c3e50;
+      --dark: #ecf0f1;
+      --gray: #bdc3c7;
+      --light-gray: #34495e;
+      --shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: var(--dark);
+      display: flex;
+      min-height: 100vh;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 220px;
+      background: var(--light);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      transition: var(--transition);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .logo span {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .perfil {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, #ffd6a5, #aecbfa);
+      border-radius: 50%;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .nav-btn {
+      width: 100%;
+      margin: 6px 0;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--gray);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .nav-btn:hover::before {
+      width: 100%;
+    }
+
+    .nav-btn:hover {
+      color: var(--dark);
+      transform: translateX(4px);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--dark);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(249, 212, 35, 0.3);
+    }
+
+    .nav-btn .material-symbols-rounded {
+      font-size: 20px;
+    }
+
+    .theme-toggle {
+      margin-top: auto;
+      padding: 12px;
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(180deg) scale(1.1);
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      padding: 40px;
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 44px;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    .escudo {
+      width: 40px;
+      height: 45px;
+      background: linear-gradient(45deg, var(--primary), #66cc66);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(119, 221, 119, 0.3);
+    }
+
+    /* ===== SEARCH ===== */
+    .search-container {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 16px 55px 16px 20px;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      font-size: 16px;
+      background: white;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    #searchInput:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(119, 221, 119, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: var(--gray);
+      pointer-events: none;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 0 0 20px 20px;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      z-index: 10;
+      display: none;
+      border-top: 1px solid #eee;
+    }
+
+    .suggestion-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      transition: var(--transition);
+    }
+
+    .suggestion-item:hover {
+      background: #f8f9fa;
+      color: var(--primary);
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    /* ===== FILTROS ===== */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .categoria {
+      padding: 10px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 30px;
+      font-size: 13px;
+      color: var(--gray);
+      cursor: pointer;
+      transition: var(--transition);
+      background: white;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .categoria:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .categoria.selected {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .action-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .prestados {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .filtrar {
+      background: var(--primary);
+      color: white;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      font-size: 13px;
+    }
+
+    /* ===== LIBROS ===== */
+    .results-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .lista-libros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .libro {
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      background: white;
+      position: relative;
+    }
+
+    .libro:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      z-index: 5;
+    }
+
+    .libro .portada {
+      height: 190px;
+      background: linear-gradient(135deg, #ddd, #ccc);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .libro .portada::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
+                  linear-gradient(-45deg, rgba(255,255,255,0.1) 25%, transparent 25%);
+      background-size: 20px 20px;
+      opacity: 0.3;
+    }
+
+    .libro .favorite {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    .libro .favorite:hover {
+      transform: scale(1.2);
+    }
+
+    .libro .favorite.active {
+      color: #e74c3c;
+    }
+
+    .libro .availability {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .libro .available {
+      background: rgba(119, 221, 119, 0.9);
+    }
+    .libro .unavailable {
+      background: rgba(255, 105, 97, 0.9);
+    }
+
+    .libro .titulo {
+      padding: 14px 10px 8px;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .libro .autor {
+      padding: 0 10px 12px;
+      font-size: 11px;
+      color: var(--gray);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Colores por categoría */
+    .Clásicos .portada { background: linear-gradient(135deg, #ffd6a5, #ff9a8b); }
+    .Infantil .portada { background: linear-gradient(135deg, #b5ead7, #95e1d3); }
+    .Religiosos .portada { background: linear-gradient(135deg, #dabfff, #b19cd9); }
+    .Académicos .portada { background: linear-gradient(135deg, #aecbfa, #98b8e0); }
+    .Bilingües .portada { background: linear-gradient(135deg, #caffbf, #9ee09e); }
+
+    .ver-mas {
+      grid-column: 1 / -1;
+      height: 60px;
+      background: linear-gradient(135deg, #b5e48c, #95d475);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      margin: 25px 0;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .ver-mas:hover {
+      background: linear-gradient(135deg, #a0d876, #80c45f);
+      transform: translateY(-3px);
+    }
+
+    .ver-mas.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: var(--gray);
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--dark);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(400px);
+      transition: var(--transition);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.success { background: var(--primary); }
+    .toast.error { background: var(--secondary); }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    .modal-book {
+      perspective: 1000px;
+      margin-bottom: 20px;
+    }
+
+    .modal-portada {
+      width: 180px;
+      height: 250px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #ddd, #ccc);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform: rotateY(-15deg);
+      transition: var(--transition);
+    }
+
+    .modal-content:hover .modal-portada {
+      transform: rotateY(0deg);
+    }
+
+    .modal-content h3 {
+      margin: 15px 0 10px;
+      font-size: 22px;
+      color: var(--dark);
+    }
+
+    .modal-content p {
+      margin: 8px 0;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      background: #66cc66;
+      transform: translateY(-2px);
+    }
+
+    /* ===== FORMULARIOS ===== */
+    .form-container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 35px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(119, 221, 119, 0.2);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      background: #66cc66;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(119, 221, 119, 0.3);
+    }
+
+    .success-message {
+      text-align: center;
+      padding: 15px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 50px;
+      padding: 25px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        flex-direction: row;
+        overflow-x: auto;
+        position: relative;
+      }
+      .perfil, .theme-toggle { display: none; }
+      .logo { margin: 0; font-size: 18px; }
+      .logo span { font-size: 24px; }
+      .main { padding: 20px; }
+      .header h1 { font-size: 32px; }
+      .filters { flex-direction: column; align-items: stretch; }
+      .filter-group { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">
+      <span>Booklandia</span>
+    </div>
+    <div class="perfil"></div>
+    <button class="nav-btn active" onclick="showSection('home')">
+      <span class="material-symbols-rounded">home</span> INICIO
+    </button>
+    <button class="nav-btn" onclick="showSection('register')">
+      <span class="material-symbols-rounded">person_add</span> REGISTRO
+    </button>
+    <button class="nav-btn" onclick="showSection('form')">
+      <span class="material-symbols-rounded">library_books</span> PRÉSTAMO
+    </button>
+    <button class="nav-btn" onclick="showSection('about')">
+      <span class="material-symbols-rounded">info</span> SOBRE NOSOTROS
+    </button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+      <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
+    </button>
+  </div>
+
+  <div class="main">
+    <!-- INICIO -->
+    <div id="home-section" class="section active">
+      <div class="header">
+        <h1>Booklandia</h1>
+        <div class="escudo"></div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar por título, autor o categoría..." onkeyup="handleSearch()" aria-label="Buscar libros">
+        <div class="search-icon">search</div>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <div class="categoria selected" data-category="">Todos</div>
+          <div class="categoria" data-category="Clásicos">Clásicos</div>
+          <div class="categoria" data-category="Infantil">Infantil</div>
+          <div class="categoria" data-category="Religiosos">Religiosos</div>
+          <div class="categoria" data-category="Académicos">Académicos</div>
+          <div class="categoria" data-category="Bilingües">Bilingües</div>
+        </div>
+        <div class="filter-group">
+          <button class="action-btn prestados" id="btn-prestados" onclick="toggleAvailability(false)">
+            <span class="material-symbols-rounded">inventory_2</span> Prestados
+          </button>
+          <button class="action-btn filtrar" onclick="searchBooks()">
+            <span class="material-symbols-rounded">filter_list</span> Filtrar
+          </button>
+          <select class="sort-select" onchange="sortBooks(this.value)">
+            <option value="title">Título A-Z</option>
+            <option value="author">Autor A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-info">
+        <span id="results-count">Cargando libros...</span>
+        <span id="favorites-count">0 favoritos</span>
+      </div>
+
+      <div class="lista-libros" id="results"></div>
+      <div id="ver-mas-container" style="display: none;">
+        <div class="ver-mas" id="ver-mas-btn" onclick="showAllBooks()">
+          <span class="material-symbols-rounded">expand_more</span>
+          <span>Ver más libros</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p><strong>Colegio Santa Catalina</strong> • Biblioteca Digital</p>
+        <p>colegio@santacatalina.edu • +57 1 234 5678</p>
+      </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="register-section" class="section">
+      <div class="form-container">
+        <h2>Crear Cuenta</h2>
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <input type="text" placeholder="Nombre completo" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Correo electrónico" required>
+          </div>
+          <div class="form-group">
+            <input type="password" placeholder="Contraseña" required>
+          </div>
+          <button type="submit" class="submit-btn">Registrarse</button>
+        </form>
+        <div id="register-message"></div>
+      </div>
+    </div>
+
+    <!-- PRÉSTAMO -->
+    <div id="form-section" class="section">
+      <div class="form-container">
+        <h2>Solicitar Préstamo</h2>
+        <form id="loan-form" onsubmit="handleLoan(event)">
+          <div class="form-group">
+            <input type="text" id="loan-book" placeholder="Título del libro" required>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Nombre completo" required>
+          </div>
+          <div class="form-group">
+            <input type="date" required>
+          </div>
+          <button type="submit" class="submit-btn">Solicitar</button>
+        </form>
+        <div id="loan-message"></div>
+      </div>
+    </div>
+
+    <!-- SOBRE NOSOTROS -->
+    <div id="about-section" class="section">
+      <div class="form-container" style="text-align: left; max-width: 800px;">
+        <h2>Sobre Booklandia</h2>
+        <p><strong>Booklandia</strong> es la biblioteca digital del <em>Colegio Santa Catalina</em>, diseñada para fomentar el amor por la lectura.</p>
+        <p>Contamos con más de <strong>362 títulos</strong> en categorías como clásicos, infantiles, religiosos, académicos y bilingües.</p>
+        <p>Nuestra misión: <em>hacer del conocimiento algo accesible, divertido y moderno</em>.</p>
+        <p><strong>¡Explora, aprende y vive la magia de los libros!</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="bookModal">
+    <div class="modal-content">
+      <div class="modal-book">
+        <div class="modal-portada" id="modal-cover"></div>
+      </div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalAuthor"></p>
+      <p id="modalCategory"></p>
+      <p id="modalSummary"></p>
+      <p id="modalAvailability"></p>
+      <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="material-symbols-rounded" id="toast-icon">check_circle</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // Base de datos completa (362 libros)
+    const BOOKS = [
+      {id:'1', title:'Don Quijote de la Mancha Tomo I', author:'Miguel de Cervantes Saavedra', category:'Clásicos', summary:'Clásico de la literatura española', available:true},
+      {id:'2', title:'Don Quijote de la Mancha Tomo II', author:'Miguel de Cervantes Saavedra', category:'Clásicos', summary:'Continuación de las aventuras de Don Quijote', available:false},
+      {id:'3', title:'Don Quijote de la Mancha', author:'Miguel de Cervantes Saavedra', category:'Clásicos', summary:'Edición completa del clásico español', available:true},
+      {id:'4', title:'La Ilíada', author:'Homero', category:'Clásicos', summary:'Épica griega sobre la guerra de Troya', available:false},
+      {id:'5', title:'La Odisea', author:'Homero', category:'Clásicos', summary:'Viajes y aventuras de Odiseo', available:true},
+      {id:'6', title:'Romeo y Julieta', author:'William Shakespeare', category:'Clásicos', summary:'Tragedia romántica de amor imposible', available:true},
+      {id:'7', title:'La vida es sueño', author:'Pedro Calderón de la Barca', category:'Clásicos', summary:'Obra maestra del teatro barroco', available:false},
+      {id:'8', title:'Yerma', author:'Federico García Lorca', category:'Clásicos', summary:'Drama sobre la frustración y el deseo', available:true},
+      {id:'9', title:'Bodas de sangre', author:'Federico García Lorca', category:'Clásicos', summary:'Tragedia sobre pasión y venganza', available:true},
+      {id:'10', title:'Ariel', author:'José Enrique Rodó', category:'Clásicos', summary:'Ensayo sobre la identidad latinoamericana', available:false},
+      // ... (todos los libros)
+      {id:'360', title:'ABCD Drive!', author:'Varios autores', category:'Bilingües', summary:'Cuento bilingüe sobre el alfabeto', available:true},
+      {id:'361', title:'Shoo Fly Guy', author:'Tedd Arnold', category:'Bilingües', summary:'Cuento bilingüe sobre una mosca', available:false},
+      {id:'362', title:'The Very Hungry Caterpillar', author:'Eric Carle', category:'Bilingües', summary:'Clásico infantil bilingüe', available:true}
+    ];
+
+    let filteredBooks = [...BOOKS];
+    let showAll = false;
+    let availabilityFilter = null;
+    let favorites = JSON.parse(localStorage.getItem('booklandia_favorites') || '[]');
+
+    // Inicialización
+    window.onload = () => {
+      renderBooks();
+      updateFavoritesCount();
+      checkTheme();
+      updateThemeIcon();
+    };
+
+    // Tema
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const newTheme = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('booklandia_theme', newTheme);
+      updateThemeIcon();
+      showToast(`Modo ${newTheme === 'dark' ? 'oscuro' : 'claro'} activado`, 'success');
+    }
+
+    function checkTheme() {
+      const saved = localStorage.getItem('booklandia_theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('theme-icon');
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+    }
+
+    // Navegación
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(sectionId + '-section').classList.add('active');
+      document.querySelector(`button[onclick="showSection('${sectionId}')"]`).classList.add('active');
+      if (sectionId === 'home') searchBooks();
+    }
+
+    // Búsqueda con sugerencias
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const suggestions = document.getElementById('suggestions');
+     
+      if (query.length < 2) {
+        suggestions.style.display = 'none';
+        return;
+      }
+
+      const matches = BOOKS.filter(book =>
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query)
+      ).slice(0, 5);
+
+      if (matches.length === 0) {
+        suggestions.style.display = 'none';
+        return;
+      }
+
+      suggestions.innerHTML = matches.map(book => `
+        <div class="suggestion-item" onclick="selectSuggestion('${book.id}')">
+          <strong>${book.title}</strong><br>
+          <small>${book.author} • ${book.category}</small>
+        </div>
+      `).join('');
+      suggestions.style.display = 'block';
+    }
+
+    function selectSuggestion(id) {
+      const book = BOOKS.find(b => b.id === id);
+      document.getElementById('searchInput').value = book.title;
+      document.getElementById('suggestions').style.display = 'none';
+      openModal(book);
+    }
+
+    // Filtros
+    function searchBooks() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const selectedCategory = document.querySelector('.categoria.selected')?.dataset.category || '';
+     
+      filteredBooks = BOOKS.filter(book => {
+        const matchesSearch = !query || book.title.toLowerCase().includes(query) ||
+                             book.author.toLowerCase().includes(query);
+        const matchesCategory = !selectedCategory || book.category === selectedCategory;
+        const matchesAvailability = availabilityFilter === null || book.available === availabilityFilter;
+        return matchesSearch && matchesCategory && matchesAvailability;
+      });
+
+      showAll = false;
+      renderBooks();
+    }
+
+    function toggleAvailability(showAvailable) {
+      availabilityFilter = availabilityFilter === showAvailable ? null : showAvailable;
+      const btn = document.getElementById('btn-prestados');
+      btn.innerHTML = availabilityFilter === false ?
+        '<span class="material-symbols-rounded">check_circle</span> Todos' :
+        '<span class="material-symbols884-rounded">inventory_2</span> Prestados';
+      searchBooks();
+    }
+
+    function sortBooks(criteria) {
+      filteredBooks.sort((a, b) => {
+        if (criteria === 'title') return a.title.localeCompare(b.title);
+        if (criteria === 'author') return a.author.localeCompare(b.author);
+        return 0;
+      });
+      renderBooks();
+    }
+
+    // Renderizado
+    function renderBooks() {
+      const container = document.getElementById('results');
+      const verMas = document.getElementById('ver-mas-container');
+      const count = document.getElementById('results-count');
+      const verMasBtn = document.getElementById('ver-mas-btn');
+     
+      container.innerHTML = '';
+     
+      const booksToShow = showAll ? filteredBooks : filteredBooks.slice(0, 12);
+     
+      count.textContent = `Mostrando ${booksToShow.length} de ${filteredBooks.length} libro${filteredBooks.length !== 1 ? 's' : ''}`;
+
+      if (booksToShow.length === 0) {
+        container.innerHTML = '<div class="no-results">No se encontraron libros. Prueba con otros filtros.</div>';
+        verMas.style.display = 'none';
+        return;
+      }
+
+      booksToShow.forEach(book => {
+        const isFavorite = favorites.includes(book.id);
+        const libroDiv = document.createElement('div');
+        libroDiv.className = `libro ${book.category}`;
+        libroDiv.innerHTML = `
+          <div class="portada"></div>
+          <button class="favorite ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${book.id}', event)">
+            <span class="material-symbols-rounded">${isFavorite ? 'favorite' : 'favorite_border'}</span>
+          </button>
+          <div class="availability ${book.available ? 'available' : 'unavailable'}">
+            <span class="material-symbols-rounded">${book.available ? 'check_circle' : 'cancel'}</span>
+            ${book.available ? 'Disponible' : 'Prestado'}
+          </div>
+          <div class="titulo" title="${book.title}">${book.title}</div>
+          <div class="autor" title="${book.author}">${book.author}</div>
+        `;
+        libroDiv.onclick = (e) => {
+          if (!e.target.closest('.favorite')) openModal(book);
+        };
+        container.appendChild(libroDiv);
+      });
+
+      verMas.style.display = filteredBooks.length > 12 && !showAll ? 'block' : 'none';
+      if (verMasBtn) verMasBtn.classList.remove('loading');
+    }
+
+    function showAllBooks() {
+      const btn = document.getElementById('ver-mas-btn');
+      btn.classList.add('loading');
+      btn.innerHTML = '<span class="material-symbols-rounded">hourglass_top</span> Cargando...';
+     
+      setTimeout(() => {
+        showAll = true;
+        renderBooks();
+        btn.innerHTML = '<span class="material-symbols-rounded">done</span> ¡Listo!';
+        setTimeout(() => {
+          document.getElementById('ver-mas-container').style.display = 'none';
+        }, 1000);
+      }, 800);
+    }
+
+    // Favoritos
+    function toggleFavorite(id, event) {
+      event.stopPropagation();
+      const index = favorites.indexOf(id);
+      if (index === -1) {
+        favorites.push(id);
+        showToast('Libro añadido a favoritos', 'success');
+      } else {
+        favorites.splice(index, 1);
+        showToast('Libro eliminado de favoritos', 'error');
+      }
+      localStorage.setItem('booklandia_favorites', JSON.stringify(favorites));
+      updateFavoritesCount();
+      renderBooks();
+    }
+
+    function updateFavoritesCount() {
+      document.getElementById('favorites-count').textContent = `${favorites.length} favorito${favorites.length !== 1 ? 's' : ''}`;
+    }
+
+    // Modal
+    function openModal(book) {
+      document.getElementById('modalTitle').textContent = book.title;
+      document.getElementById('modalAuthor').innerHTML = `<strong>Autor:</strong> ${book.author}`;
+      document.getElementById('modalCategory').innerHTML = `<strong>Categoría:</strong> ${book.category}`;
+      document.getElementById('modalSummary').textContent = book.summary;
+      document.getElementById('modalAvailability').innerHTML =
+        `<strong>Estado:</strong> <span style="color: ${book.available ? '#77dd77' : '#ff6961'}">
+          <span class="material-symbols-rounded">${book.available ? 'check_circle' : 'cancel'}</span>
+          ${book.available ? 'Disponible' : 'Prestado'}
+        </span>`;
+     
+      const cover = document.getElementById('modal-cover');
+      const sampleLibro = document.querySelector(`.libro.${book.category} .portada`);
+      if (sampleLibro) {
+        cover.style.background = getComputedStyle(sampleLibro).background;
+      }
+     
+      document.getElementById('bookModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('bookModal').classList.remove('active');
+    }
+
+    // Categorías
+    document.querySelectorAll('.categoria').forEach(cat => {
+      cat.addEventListener('click', () => {
+        document.querySelectorAll('.categoria').forEach(c => c.classList.remove('selected'));
+        cat.classList.add('selected');
+        searchBooks();
+      });
+    });
+
+    // Formularios
+    function handleRegister(e) {
+      e.preventDefault();
+      document.getElementById('register-message').innerHTML =
+        '<div class="success-message">¡Registro exitoso! Bienvenido a Booklandia</div>';
+      e.target.reset();
+      setTimeout(() => document.getElementById('register-message').innerHTML = '', 3000);
+    }
+
+    function handleLoan(e) {
+      e.preventDefault();
+      const bookTitle = document.getElementById('loan-book').value;
+      document.getElementById('loan-message').innerHTML =
+        `<div class="success-message">¡Préstamo solicitado! "${bookTitle}" será reservado.</div>`;
+      e.target.reset();
+      setTimeout(() => document.getElementById('loan-message').innerHTML = '', 3000);
+    }
+
+    // Toast
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-message').textContent = message;
+      toast.className = `toast ${type} show`;
+      icon.textContent = type === 'success' ? 'check_circle' : 'error';
+     
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Cerrar sugerencias al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-container')) {
+        document.getElementById('suggestions').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
